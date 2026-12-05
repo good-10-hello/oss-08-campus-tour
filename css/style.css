@@ -1,0 +1,208 @@
+
+/* 1. 공통 색상 */
+:root {
+  --main-color: #163A63;
+  --sub-color: #4D78A8;
+  --background-color: #F2F5F9;
+  --accent-color: #E8B85C;
+  --text-color: #263445;
+  --white-color: #FFFFFF;
+}
+
+/* 2. 전체 기본 디자인 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 3. 상단 헤더 */
+header {
+  background-color: var(--main-color);
+  color: var(--white-color);
+  padding: 20px;
+}
+
+/* 4. 상단 메뉴 */
+nav {
+  background-color: var(--main-color);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 15px 20px;
+}
+
+nav a {
+  color: var(--white-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+/* 5. 제목 */
+h1, h2, h3 {
+  color: var(--main-color);
+}
+
+/* 6. 버튼 */
+button, .button {
+  background-color: var(--sub-color);
+  color: var(--white-color);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+button:hover, .button:hover {
+  background-color: var(--main-color);
+}
+
+/* 7. 콘텐츠 카드 */
+.card {
+  background-color: var(--white-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 8. 이미지 */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 9. 하단 영역 */
+footer {
+  background-color: var(--main-color);
+  color: var(--white-color);
+  text-align: center;
+  padding: 20px;
+}
+
+/* 10. 모바일 화면 */
+@media (max-width: 768px) {
+  nav ul {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .card {
+    margin: 10px;
+    padding: 15px;
+  }
+}
+
+/* 11. 본문 폭 */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 12. 메인 바로가기 카드 (Flexbox) */
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card-list .card {
+  flex: 1 1 200px;
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.card-list .card:hover {
+  transform: translateY(-4px);
+}
+
+/* 13. 이전 / 다음 버튼 */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.page-nav a {
+  background-color: var(--sub-color);
+  color: var(--white-color);
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.page-nav a:hover {
+  background-color: var(--main-color);
+}
+
+/* 14. 메인 표지 배너 */
+.hero {
+  background: linear-gradient(135deg, var(--main-color), var(--sub-color));
+  color: var(--white-color);
+  text-align: center;
+  padding: 80px 20px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+}
+
+.hero h2 {
+  color: var(--white-color);
+  font-size: 2.2rem;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 24px;
+  background-color: var(--accent-color);
+  color: var(--main-color);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-button:hover {
+  background-color: var(--white-color);
+}
+
+/* 15. 헤더 제목은 흰색 */
+header h1,
+header h1 a {
+  color: var(--white-color);
+  text-decoration: none;
+}
+
+

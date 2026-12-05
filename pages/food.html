@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERICA 주변 맛집</title>
+
+    <!-- 팀 공통 CSS 연결 -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* 맛집 페이지 전용 디자인 */
+        .restaurant-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .restaurant-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .restaurant-intro h1 {
+            margin-bottom: 10px;
+        }
+
+        .restaurant-intro p {
+            color: #526477;
+        }
+
+        /* 카테고리 필터 */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            background-color: #ffffff;
+            color: #163A63;
+            border: 1px solid #163A63;
+            border-radius: 25px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover {
+            background-color: #4D78A8;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background-color: #163A63;
+            color: white;
+        }
+
+        /* 카테고리 영역 */
+        .food-category {
+            margin-bottom: 50px;
+        }
+
+        .food-category h2 {
+            border-left: 5px solid #E8B85C;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* 식당 카드 배열 */
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .restaurant-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* 식당 사진 */
+        .restaurant-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background-color: #e9eef4;
+        }
+
+        .image-placeholder {
+            height: 220px;
+            background: linear-gradient(135deg, #dbe5f0, #f2f5f9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #163A63;
+            font-weight: 600;
+        }
+
+        .restaurant-info {
+            padding: 20px;
+        }
+
+        .restaurant-info h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .restaurant-info p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            word-break: keep-all;
+        }
+
+        .restaurant-menu {
+            background-color: #F2F5F9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .restaurant-menu p {
+            margin: 5px 0;
+        }
+
+        .restaurant-location {
+            color: #526477;
+        }
+
+        .restaurant-hours {
+            color: #163A63;
+        }
+
+        .restaurant-card[hidden],
+        .food-category[hidden] {
+            display: none !important;
+        }
+
+        /* 모바일 화면 */
+        @media (max-width: 768px) {
+            .restaurant-list {
+                grid-template-columns: 1fr;
+            }
+
+            .restaurant-page {
+                padding: 20px 15px;
+            }
+
+            .filter-buttons {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 9px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 상단 제목 -->
+    <header>
+        <h1>한양대학교 ERICA 주변 맛집</h1>
+        <p>ERICA 학생들을 위한 맛집 안내</p>
+    </header>
+
+    <!-- 메뉴 -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">홈</a></li>
+<li><a href="course.html">추천 코스</a></li>
+<li><a href="buildings.html">주요 건물</a></li>
+<li><a href="facilities.html">편의시설</a></li>
+<li><a href="food.html">주변 맛집</a></li>
+        </ul>
+    </nav>
+
+    <main class="restaurant-page">
+
+        <!-- 페이지 소개 -->
+        <section class="restaurant-intro">
+            <h1>ERICA 주변 맛집</h1>
+            <p>
+                한양대학교 ERICA 학생들이 즐겨 찾는
+                다양한 맛집을 음식 종류별로 소개합니다.
+            </p>
+        </section>
+
+        <!-- 음식 카테고리 필터 -->
+        <div class="filter-buttons">
+            <button type="button" class="filter-btn active" data-filter="all">
+                전체
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="korean">
+                한식
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="chinese">
+                중식
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="japanese">
+                일식
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="western">
+                양식
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="asian">
+                아시안
+            </button>
+        </div>
+
+        <!-- 한식 -->
+        <section class="food-category" data-category="korean">
+            <h2>한식</h2>
+
+            <div class="restaurant-list">
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>동양솥밥 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 묵은지 삼겹살 솥밥</p>
+                            <p><strong>가격</strong> : 11,900원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 48 102, 103호
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 한양대 ERICA 정문 앞 파리바게트 옆 건물
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:00~21:40 (21:00 라스트오더)
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>교반 육회비빔밥 안산상록수점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>대표 메뉴</strong> : 육회비빔밥</p>
+                            <p><strong>가격</strong> : 9,000원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 78-4 1층
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 11:00~익일 03:00
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>밀숲 안산한양대점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>대표 메뉴</strong> : 사골칼국수</p>
+                            <p><strong>가격</strong> : 6,000원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 76
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 09:30~20:00 (19:30 라스트오더)
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 중식 -->
+        <section class="food-category" data-category="chinese">
+            <h2>중식</h2>
+
+            <div class="restaurant-list">
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>도야짬뽕</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>대표 메뉴</strong> : 소고기짬뽕(보통)</p>
+                            <p><strong>가격</strong> : 13,000원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 70-1 102호
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:30~21:00
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>탕화쿵푸마라탕 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>대표 메뉴</strong> : 마라탕 (100g)</p>
+                            <p><strong>가격</strong> : 1,900원 (최소 주문 8,000원)</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 78-3 1층
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:00~22:00
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 일식 -->
+        <section class="food-category" data-category="japanese">
+            <h2>일식</h2>
+
+            <div class="restaurant-list">
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>담결 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 고기마니덮밥</p>
+                            <p><strong>가격</strong> : 10,900원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 49 1층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 한양대학교 ERICA 캠퍼스 정문 바로 앞
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:00~22:00 (21:10 라스트오더)
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>백소정 안산한양대점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 돈카츠 (등심카츠)</p>
+                            <p><strong>가격</strong> : 11,500원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 60 101-103호
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:50~21:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:30~16:50
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 20:10
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>면식당 안산한양대점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 돈코츠라멘</p>
+                            <p><strong>가격</strong> : 7,900원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 학사4길 2 1층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 한양대 ERICA 쪽문 바로 맞은편
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:00~20:50
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:20~17:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 20:10
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 양식 -->
+        <section class="food-category" data-category="western">
+            <h2>양식</h2>
+
+            <div class="restaurant-list">
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>쓰리파스타 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 바지락봉골레파스타</p>
+                            <p><strong>가격</strong> : 8,900원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 84-1 1층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : ERICA 정문에서 도보 약 10분
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:40~21:00 (20:30 라스트오더)
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>파앤피파스타하우스 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 크리미까르보나라</p>
+                            <p><strong>가격</strong> : 9,800원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 학사2길 6 1층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 한양대 ERICA 쪽문 맞은편
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:30~21:00 (20:30 라스트오더)
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>투파인드피터 한양대에리카점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 치킨 포테이토 피자</p>
+                            <p><strong>가격</strong> : 22,000원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 97 1층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 한양대 ERICA에서 도보 약 10분
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 11:00~22:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:00~17:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 20:30
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 아시안 -->
+        <section class="food-category" data-category="asian">
+            <h2>아시안</h2>
+
+            <div class="restaurant-list">
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>남월 쌀국수 안산한양대 본점</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 퍼보 (소고기쌀국수)</p>
+                            <p><strong>가격</strong> : 10,500원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 81 101호
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : ERICA 캠퍼스 정문에서 도보 약 3분
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:00~21:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:00~17:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 20:30
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>인더비엣</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>인기 메뉴</strong> : 소고기쌀국수</p>
+                            <p><strong>가격</strong> : 10,500원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 성안길 78-3 101호, 102호, 103호
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : ERICA 캠퍼스 정문에서 도보 약 1분
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 10:30~22:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:00~17:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 21:00
+                        </p>
+                    </div>
+                </article>
+
+                <article class="restaurant-card">
+                    <div class="image-placeholder">식당 사진</div>
+
+                    <div class="restaurant-info">
+                        <h3>자이카</h3>
+
+                        <div class="restaurant-menu">
+                            <p><strong>대표 메뉴</strong> : 치킨마살라</p>
+                            <p><strong>가격</strong> : 12,900원</p>
+                        </div>
+
+                        <p class="restaurant-location">
+                            <strong>주소</strong> : 경기 안산시 상록구 한양대학로 45-1 2층
+                        </p>
+
+                        <p class="restaurant-location">
+                            <strong>위치</strong> : 정문에서 200m 직진 후 오른쪽
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>영업시간</strong> : 11:00~21:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>브레이크타임</strong> : 15:00~17:00
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>라스트오더</strong> : 20:30
+                        </p>
+
+                        <p class="restaurant-hours">
+                            <strong>휴무</strong> : 매주 금요일
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+        <div class="page-nav">
+        <a href="facilities.html">◀ 이전: 편의시설</a>
+        <a href="../index.html">처음으로 ▶</a>
+    </div>
+    
+
+    <!-- 하단 -->
+    <footer>
+        <p>한양대학교 ERICA 캠퍼스 투어</p>
+    </footer>
+
+    <!-- 카테고리 필터 기능 -->
+    <script>
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const categories = document.querySelectorAll(".food-category");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+
+                const selectedFilter = button.dataset.filter;
+
+                // 선택된 버튼 표시
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                // 카테고리 표시 및 숨기기
+                categories.forEach(category => {
+
+                    if (selectedFilter === "all") {
+                        category.hidden = false;
+                    } else {
+                        category.hidden =
+                            category.dataset.category !== selectedFilter;
+                    }
+
+                });
+
+            });
+        });
+    </script>
+
+</body>
+</html>
