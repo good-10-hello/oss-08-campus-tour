@@ -265,3 +265,23 @@ tbody tr:nth-child(even) {
     margin-bottom: 20px;
     line-height: 1.5;
 }
+
+/* 맛집 페이지 지도 및 상세정보 링크 */
+.restaurant-map-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #2563eb;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+}
+
+/* 마우스를 올렸을 때 */
+.restaurant-map-link:hover {
+    color: #1d4ed8;
+    border-bottom: 1px solid #1d4ed8;
+    text-decoration: none;
+}
